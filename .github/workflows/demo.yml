@@ -1,0 +1,53 @@
+name: Demo
+
+# Tests the demo shop with FlakeHunter. The server lives only as long as this job.
+# With "runs", it repeats the whole suite and prints the numbers used in METRICS.md.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: How many times to run the demo suite
+        default: "50"
+
+permissions:
+  pull-requests: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: flakehunter, POSTGRES_PASSWORD: flakehunter }
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U flakehunter" --health-interval 2s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://flakehunter:flakehunter@localhost:5433/flakehunter
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm ci --prefix demo
+      - run: npm run migrate -w server
+      - name: Start the server
+        run: |
+          npm start -w server &
+          echo "TOKEN=$(node server/src/addRepo.js $GITHUB_REPOSITORY)" >> "$GITHUB_ENV"
+
+      - name: Test the shop
+        if: github.event_name == 'pull_request'
+        working-directory: demo
+        run: npm test
+        continue-on-error: true
+      - uses: ./
+        if: github.event_name == 'pull_request'
+        with:
+          report: junit.xml
+          working-directory: demo
+          server-url: http://localhost:4300
+          token: ${{ env.TOKEN }}
+
+      - name: Measure
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run measure -- ${{ inputs.runs }}

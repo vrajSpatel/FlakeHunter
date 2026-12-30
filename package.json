@@ -1,0 +1,19 @@
+{
+  "name": "flakehunter",
+  "private": true,
+  "type": "module",
+  "workspaces": ["action", "server", "dashboard"],
+  "scripts": {
+    "build": "npm run build -w action && npm run build -w dashboard",
+    "test": "npm test -w action && npm test -w server",
+    "lint": "eslint .",
+    "measure": "node --env-file-if-exists=.env scripts/measure.js"
+  },
+  "engines": { "node": ">=22.9" },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^17.0.0"
+  }
+}

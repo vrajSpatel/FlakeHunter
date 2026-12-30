@@ -1,0 +1,16 @@
+{
+  "name": "demo-shop",
+  "private": true,
+  "description": "A small shop with 60 tests. 10 of them are flaky on purpose, one per root cause.",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jest-junit": "^17.0.0"
+  },
+  "jest-junit": {
+    "outputFile": "junit.xml",
+    "addFileAttribute": "true"
+  }
+}

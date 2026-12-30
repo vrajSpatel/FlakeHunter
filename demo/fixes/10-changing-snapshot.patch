@@ -1,0 +1,9 @@
+--- a/tests/receipt.test.js
++++ b/tests/receipt.test.js
+@@ -18,5 +18,5 @@
+ });
+ 
+ test('the whole receipt', () => {
+-  expect(printReceipt(items)).toMatchSnapshot();
++  expect(printReceipt(items, false)).toMatchSnapshot();
+ });

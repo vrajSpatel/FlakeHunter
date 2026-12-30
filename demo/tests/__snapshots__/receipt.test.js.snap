@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`the whole receipt 1`] = `
+"Mug            12.00
+Sticker         1.50
+--------------------
+Total          13.50"
+`;

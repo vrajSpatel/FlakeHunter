@@ -1,0 +1,32 @@
+name: FlakeHunter
+description: Reruns failed tests, tells flaky ones from real failures, and keeps known flaky tests from blocking a merge
+inputs:
+  report:
+    description: Path to the JUnit XML report of the test step
+    required: true
+  framework:
+    description: jest or pytest. Decides how a single test is rerun
+    default: jest
+  rerun-command:
+    description: Your own command to rerun one test, with {file}, {name}, {pattern} and {report} filled in
+  retries:
+    description: How often a failed test is rerun before it counts as a real failure
+    default: '3'
+  working-directory:
+    description: Where the tests run
+    default: .
+  server-url:
+    description: Address of the FlakeHunter server. Without it, tests are rerun but nothing is remembered
+  token:
+    description: Token of this repository on the FlakeHunter server
+  github-token:
+    description: Used to comment on pull requests. Needs "pull-requests: write"
+    default: ${{ github.token }}
+outputs:
+  flaky:
+    description: Number of flaky tests in this run
+  failed:
+    description: Number of real failures that block the build
+runs:
+  using: node24
+  main: action/dist/index.js

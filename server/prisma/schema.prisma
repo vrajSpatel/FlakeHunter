@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Repo {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  tokenHash String   @unique
+  createdAt DateTime @default(now())
+  runs      Run[]
+  tests     Test[]
+}
+
+// One upload from the action: one test suite run on one commit
+model Run {
+  id           Int      @id @default(autoincrement())
+  repo         Repo     @relation(fields: [repoId], references: [id], onDelete: Cascade)
+  repoId       Int
+  branch       String
+  commit       String
+  rerunSeconds Float
+  createdAt    DateTime @default(now())
+  results      Result[]
+
+  @@index([repoId, id])
+}
+
+model Test {
+  id            Int       @id @default(autoincrement())
+  repo          Repo      @relation(fields: [repoId], references: [id], onDelete: Cascade)
+  repoId        Int
+  file          String
+  name          String
+  lastFlakyAt   DateTime?
+  // Set while the test is in quarantine. quarantinedBy is a person, or "FlakeHunter"
+  quarantinedAt DateTime?
+  quarantinedBy String?
+  results       Result[]
+
+  @@unique([repoId, file, name])
+}
+
+enum Outcome {
+  passed
+  flaky
+  failed
+  skipped
+}
+
+model Result {
+  id       Int     @id @default(autoincrement())
+  run      Run     @relation(fields: [runId], references: [id], onDelete: Cascade)
+  runId    Int
+  test     Test    @relation(fields: [testId], references: [id], onDelete: Cascade)
+  testId   Int
+  outcome  Outcome
+  attempts Int
+  seconds  Float
+
+  @@unique([runId, testId])
+  @@index([testId, id])
+}

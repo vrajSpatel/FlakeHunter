@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: flakehunter, POSTGRES_PASSWORD: flakehunter }
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U flakehunter" --health-interval 2s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://flakehunter:flakehunter@localhost:5433/flakehunter
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run migrate -w server
+      - run: npm test
+      - run: npm run build
+      - name: action/dist is up to date
+        run: git diff --exit-code action/dist

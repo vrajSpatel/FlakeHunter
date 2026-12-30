@@ -1,0 +1,22 @@
+--- a/src/recommend.js
++++ b/src/recommend.js
+@@ -1,8 +1,8 @@
+ // Suggests other products in a random order, so every product gets its turn
+-function recommend(products, currentId) {
++function recommend(products, currentId, random = Math.random) {
+   const others = products.filter((product) => product.id !== currentId);
+   for (let i = others.length - 1; i > 0; i--) {
+-    const j = Math.floor(Math.random() * (i + 1));
++    const j = Math.floor(random() * (i + 1));
+     [others[i], others[j]] = [others[j], others[i]];
+   }
+   return others;
+--- a/tests/recommend.test.js
++++ b/tests/recommend.test.js
+@@ -20,5 +20,5 @@
+ });
+ 
+ test('the order is mixed', () => {
+-  expect(recommend(products, 'mug').map(({ id }) => id)).not.toEqual(['cap', 'pen', 'bag']);
++  expect(recommend(products, 'mug', () => 0).map(({ id }) => id)).toEqual(['pen', 'bag', 'cap']);
+ });

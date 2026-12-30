@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #1c2430;
+  --color-muted: #5a6575;
+  --color-line: #d9dee5;
+  --color-paper: #f5f6f8;
+  --color-accent: #2a5db0;
+  /* Test results */
+  --color-passed: #a9b4c2;
+  --color-flaky: #e08a00;
+  --color-failed: #c4302b;
+}
+
+body {
+  @apply bg-paper text-ink;
+}

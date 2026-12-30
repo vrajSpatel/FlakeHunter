@@ -1,0 +1,12 @@
+--- a/tests/statusPage.test.js
++++ b/tests/statusPage.test.js
+@@ -17,7 +17,8 @@
+ });
+ 
+ test('an unknown page', async () => {
+-  await startStatusPage(PORT, () => true);
++  const server = await startStatusPage(PORT, () => true);
+   const res = await fetch(`http://127.0.0.1:${PORT}/nothing`);
+   expect(res.status).toBe(404);
++  await new Promise((resolve) => server.close(resolve));
+ });

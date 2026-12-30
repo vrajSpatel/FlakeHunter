@@ -1,0 +1,11 @@
+--- a/tests/delivery.test.js
++++ b/tests/delivery.test.js
+@@ -5,7 +5,7 @@
+ });
+ 
+ test("today's label", () => {
+-  const today = String(new Date().getDate()).padStart(2, '0');
++  const today = String(new Date().getUTCDate()).padStart(2, '0');
+   expect(labelDate(new Date()).slice(8)).toBe(today);
+ });
+ 

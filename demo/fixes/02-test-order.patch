@@ -1,0 +1,15 @@
+--- a/tests/orders.test.js
++++ b/tests/orders.test.js
+@@ -41,9 +41,9 @@
+ });
+ 
+ test('a customer with two orders', () => {
+-  placeOrder('Gus', 30);
+-  placeOrder('Gus', 45);
+-  expect(findOrders('Gus').length).toBeGreaterThanOrEqual(2);
++  placeOrder('Hal', 30);
++  placeOrder('Hal', 45);
++  expect(findOrders('Hal')).toHaveLength(2);
+ });
+ 
+ test('a customer without orders', () => {

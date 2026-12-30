@@ -1,0 +1,13 @@
+--- a/tests/mailer.test.js
++++ b/tests/mailer.test.js
+@@ -1,9 +1,7 @@
+-const { setTimeout: sleep } = require('node:timers/promises');
+ const { sendMail, sent } = require('../src/mailer');
+ 
+ test('a mail is sent', async () => {
+-  sendMail('ana@example.com', 'Welcome');
+-  await sleep(35);
++  await sendMail('ana@example.com', 'Welcome');
+   expect(sent).toContainEqual({ to: 'ana@example.com', subject: 'Welcome' });
+ });
+ 

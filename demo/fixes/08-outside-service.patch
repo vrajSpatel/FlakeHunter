@@ -1,0 +1,9 @@
+--- a/tests/exchange.test.js
++++ b/tests/exchange.test.js
+@@ -16,5 +16,5 @@
+ });
+ 
+ test('converting to pounds', async () => {
+-  expect(await convert(100, 'GBP')).toBe(58);
++  expect(await convert(100, 'GBP', async () => 0.58)).toBe(58);
+ });
